@@ -1,0 +1,9 @@
+/build*/
+__pycache__/
+*.pyc
+/raw/
+/parameters/
+/index-*/
+/replay-*/
+/data-*/
+*.zip

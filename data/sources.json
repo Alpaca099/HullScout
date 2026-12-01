@@ -1,0 +1,538 @@
+{
+  "gist": {
+    "geometry": {
+      "count": 1000000,
+      "dimension": 960,
+      "lists": 1024
+    },
+    "input_sha256": {
+      "test-query.fbin": {
+        "size": 3840008,
+        "sha256": "220465f0ab851de6890d87ab1dd5081f526da8d214aa7a3849e738e63cad6775"
+      },
+      "test-truth.ibin": {
+        "size": 64008,
+        "sha256": "8dcabeb932d2a4d7a6915ceb2565e0a0012fa6c3bee2283f86a4477705b37e69"
+      },
+      "rotation.bin": {
+        "size": 8734,
+        "sha256": "616320f9ba7c8fdcfed37d65b43768e627b8b831f1d91d8927ba3f07d2a17ca9"
+      },
+      "primary.ibin": {
+        "size": 4000008,
+        "sha256": "715873bc07dc1cf9ec8f76d3b3588a6bd47858d76a017aaa1c2f8dc4ec36dac4"
+      },
+      "centroids.fbin": {
+        "size": 3932168,
+        "sha256": "42dbf300216695f8ab46c6130a198bc327ff9a9f867922b05ead558cc7d0632d"
+      }
+    },
+    "edge_digest": "b1d3c05693c6f68dd0588a2ab6675a43f517bed04333406af29ad4f52ae4b6e2",
+    "postings": 2848957,
+    "side_capacity_bytes": 173405928,
+    "source_page": "http://corpus-texmex.irisa.fr/",
+    "archive_url": "ftp://ftp.irisa.fr/local/texmex/corpus/gist.tar.gz",
+    "source_objects": {
+      "gist-960-euclidean.hdf5": {
+        "url": "https://ann-benchmarks.com/gist-960-euclidean.hdf5",
+        "size": 3844648288,
+        "sha256": "8e95831936bfdbfa0a56086942e2cf98cd703517c67f985914183eb4cdbf026a"
+      }
+    }
+  },
+  "openai": {
+    "geometry": {
+      "count": 5000000,
+      "dimension": 1536,
+      "lists": 4096
+    },
+    "input_sha256": {
+      "test-query.fbin": {
+        "size": 6144008,
+        "sha256": "a5990871910ac5443b722e8c3bc7920422c3820d4834eda9b8b51c8cd5d294ef"
+      },
+      "test-truth.ibin": {
+        "size": 40008,
+        "sha256": "96e557e0837739a72932d8628d7efe858a4fd34b9d1365e973e4a46b94d6ee99"
+      },
+      "rotation.bin": {
+        "size": 33598,
+        "sha256": "c44daef65e13a0e309588d171922cea996e8cea23e997a47dbfc9d0432d33362"
+      },
+      "primary.ibin": {
+        "size": 20000008,
+        "sha256": "8e8bce6ebe5a5b7796a07365c121d4fd6ce8d2a8dddcbabcd9addd1b5760bc80"
+      },
+      "centroids.fbin": {
+        "size": 25165832,
+        "sha256": "cc74abc252812a9264a20e9e2a41c9397f40c28f9c28eba95e7c1bdee4c120bc"
+      }
+    },
+    "edge_digest": "278cf11b276a4fddd3d9f91e64c90d1e6a60216eff2bb03d0e0dea944da40dda",
+    "postings": 17634493,
+    "side_capacity_bytes": 1065932136,
+    "source_objects": {
+      "neighbors.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/neighbors.parquet",
+        "size": 5347353,
+        "sha256": "0a9626b639d47154c019f15d33d9ea870fe8e4100aed319e26fab40aa8e24bc8"
+      },
+      "test.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/test.parquet",
+        "size": 7231371,
+        "sha256": "0ae1eb01428a517cf398693250700982338c178e419e4dae2c7c0851dd860068"
+      },
+      "train-00-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-00-of-10.parquet",
+        "size": 4494434813,
+        "sha256": "a297725f627c7ed9912fc1332386d146c5a95a59b546484202dc945724e9e57d"
+      },
+      "train-01-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-01-of-10.parquet",
+        "size": 4494470993,
+        "sha256": "a378932634a9cd30ee36798271e3278d7e37d7f859b49027ac3a536a982ef481"
+      },
+      "train-02-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-02-of-10.parquet",
+        "size": 4494421533,
+        "sha256": "a8c66993e0ec509f033ae5e185ec0106b15ae5054980ee118b833086ed8fbc16"
+      },
+      "train-03-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-03-of-10.parquet",
+        "size": 4494494836,
+        "sha256": "ba3f2482fd19aee9c193268e1966151df03bd696aa0393bf5bce91107f9ccd10"
+      },
+      "train-04-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-04-of-10.parquet",
+        "size": 4494461722,
+        "sha256": "11b3e8676c075443f5619fd39c2eccbc28f51169455c1f986f64f18973464b0a"
+      },
+      "train-05-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-05-of-10.parquet",
+        "size": 4494402480,
+        "sha256": "8e6103ab10716fdb793dd9593fa40806dac442d71b61bfb37723cf199f82ad5f"
+      },
+      "train-06-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-06-of-10.parquet",
+        "size": 4494430804,
+        "sha256": "34050c74fddaca2f0ae33c87f763e44b99b8149a1cac6756aea00f43a43504ef"
+      },
+      "train-07-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-07-of-10.parquet",
+        "size": 4494392488,
+        "sha256": "58217d29370829dfbfde5d35a991118c8d139efbd7cce003e0a3d3a5a43381b8"
+      },
+      "train-08-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-08-of-10.parquet",
+        "size": 4494458560,
+        "sha256": "3ce4b0c634808369d055e50990c347c15ebc3765df35203f21e49ef2f0e18168"
+      },
+      "train-09-of-10.parquet": {
+        "url": "https://s3.us-west-2.amazonaws.com/assets.zilliz.com/benchmark/openai_large_5m/train-09-of-10.parquet",
+        "size": 4494350061,
+        "sha256": "a5a74b09311936e0e30f71aa7cd1675d235f031c41d9c1c09263f997fb7720fc"
+      }
+    }
+  },
+  "db": {
+    "geometry": {
+      "count": 992004,
+      "dimension": 3072,
+      "lists": 2048
+    },
+    "input_sha256": {
+      "test-query.fbin": {
+        "size": 12288008,
+        "sha256": "b2ba8ab5c3cf9f249f6cd1fdd38419c439e5af76b0f964effb1013acb5465021"
+      },
+      "test-truth.ibin": {
+        "size": 64008,
+        "sha256": "fb3018dd718e1d47b07fb52ed518b51bb63ab4f5689aa611115e037832e6f8e0"
+      },
+      "rotation.bin": {
+        "size": 17982,
+        "sha256": "82009737141f79e824516d6e298b58cd77cbde0f6ea04d916da104f56c8b0958"
+      },
+      "primary.ibin": {
+        "size": 3968024,
+        "sha256": "2063a68e0379815729c72994121ebbae6880c95befa2a2a5ad04cdd6f7bcf012"
+      },
+      "centroids.fbin": {
+        "size": 25165832,
+        "sha256": "8e522e34ac16515ebdabcfd77825fb54de84f456ae6a7fbdc7e20bc5142ebcf9"
+      }
+    },
+    "edge_digest": "d5a9908e91a92cd2670fcd8115e1132d624cea187f2f8d1ee9c867032c594932",
+    "postings": 3481628,
+    "side_capacity_bytes": 214660448,
+    "source_objects": {
+      "train-00000-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00000-of-00063.parquet",
+        "size": 393581818,
+        "sha256": "2910a16e7acdb1bd806aefb385b8fc1a6536f70f1334ccbaeca85e22761179bf"
+      },
+      "train-00001-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00001-of-00063.parquet",
+        "size": 393593913,
+        "sha256": "933a72b1c55c1a446af49a1f96a4794295078241e929d3ed5cfd17c50ee91e9d"
+      },
+      "train-00002-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00002-of-00063.parquet",
+        "size": 393581065,
+        "sha256": "73fa4abc1a5c8d4194392485bc6dfe8b17f3e5fe5887d172f536d24018b6053f"
+      },
+      "train-00003-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00003-of-00063.parquet",
+        "size": 393604553,
+        "sha256": "f84207964881ea29c3dda6bae656fe501e9ae6fde0ed21c8c0bc2001cd926c1e"
+      },
+      "train-00004-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00004-of-00063.parquet",
+        "size": 393604454,
+        "sha256": "1e479e401c21bdb5b7920c1fd45367e90c9b1f93205ce733dca8b5f395217955"
+      },
+      "train-00005-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00005-of-00063.parquet",
+        "size": 393615346,
+        "sha256": "a0f32f97d164dbd5c3fb16025641ffa5057b973f54c001a3114ad8d2d563bbfe"
+      },
+      "train-00006-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00006-of-00063.parquet",
+        "size": 393606678,
+        "sha256": "53e33a907711d7f113b660a63a6db61982011067a431602d889f36ef5ad64dab"
+      },
+      "train-00007-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00007-of-00063.parquet",
+        "size": 393596511,
+        "sha256": "ef56b474a8b00eaeb93058d75014148560ed75cb2ba81831c3dbaa61a73c445b"
+      },
+      "train-00008-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00008-of-00063.parquet",
+        "size": 393595890,
+        "sha256": "54604aedf47ffdec48e7fb802b7d7defb4419c0ea1ecdf1412d828469a4539fa"
+      },
+      "train-00009-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00009-of-00063.parquet",
+        "size": 393591197,
+        "sha256": "9913da987b97340731404bce00607424f982917fb5c89e0529e3f51047e0e72c"
+      },
+      "train-00010-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00010-of-00063.parquet",
+        "size": 393581601,
+        "sha256": "ab64577a77bd9b382d4326ada3c07754080a61e136e31a7c01a874627d63eb61"
+      },
+      "train-00011-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00011-of-00063.parquet",
+        "size": 393635875,
+        "sha256": "c48f3d6b05f5aa0f6a160d2664c6e534607a8f4a68af2346aaacccdf1f1ddb92"
+      },
+      "train-00012-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00012-of-00063.parquet",
+        "size": 393599414,
+        "sha256": "9c8f7ffcb6e6c5a952873c2d6269da14395ab6f6ec86f7a5c3e06ec2be43e8de"
+      },
+      "train-00013-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00013-of-00063.parquet",
+        "size": 393567467,
+        "sha256": "6aab2257aba53a7fcb814f1c98aaa6152f1e57e6b82ec181bd91012ffa9f31cd"
+      },
+      "train-00014-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00014-of-00063.parquet",
+        "size": 393605604,
+        "sha256": "bd74d497a6282a49f52bfd3e4341712c63454d660882653f97ad91d3b4921828"
+      },
+      "train-00015-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00015-of-00063.parquet",
+        "size": 393631581,
+        "sha256": "7f9f2be6f55ee92d4ae58e9b23ff3f67567147c049c17f2869a59d354a820b03"
+      },
+      "train-00016-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00016-of-00063.parquet",
+        "size": 393603531,
+        "sha256": "a37ec916e00e0bd8bf2036266926c29940f699ede81fffb90d7c94aeeebc4780"
+      },
+      "train-00017-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00017-of-00063.parquet",
+        "size": 393582150,
+        "sha256": "6d33402e23d1919c26483d437a25aab1a9782638d1ea22ed4f23f95d71647296"
+      },
+      "train-00018-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00018-of-00063.parquet",
+        "size": 393621113,
+        "sha256": "0b6b2a576caaf3c2b6a485044a5344d8ca26b469b311e2d47c69b8988a518c0c"
+      },
+      "train-00019-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00019-of-00063.parquet",
+        "size": 393627974,
+        "sha256": "dcaf14bb5fb23fcc0416af5aca5c90d8e2728822cc0c12f7e2d716813a94843c"
+      },
+      "train-00020-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00020-of-00063.parquet",
+        "size": 393605512,
+        "sha256": "a6361071c5f0487dbae3e0917cb8a6048a01ee515b041b00e738b1c2f058fe6a"
+      },
+      "train-00021-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00021-of-00063.parquet",
+        "size": 393615820,
+        "sha256": "0ceeb6a03d4a24617332608a140669e6160207abc93fb9909696eb02c4f14232"
+      },
+      "train-00022-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00022-of-00063.parquet",
+        "size": 393598311,
+        "sha256": "732ce990a3a2284da0233d4523138ff09595d76b0f755041776f43dd6e92f319"
+      },
+      "train-00023-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00023-of-00063.parquet",
+        "size": 393604673,
+        "sha256": "f9c7517ac5a18a5811c56e8b94e9e12b724180e17ef08d35939d6f4585723816"
+      },
+      "train-00024-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00024-of-00063.parquet",
+        "size": 393629345,
+        "sha256": "778afb2eb82664b7ae53d4625d958b650341a78174d1a1070a7c371cb03aa3b8"
+      },
+      "train-00025-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00025-of-00063.parquet",
+        "size": 393575815,
+        "sha256": "79930ecf37d71c90d528835104026627effccbb609165b9f2b3812c8d31dec04"
+      },
+      "train-00026-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00026-of-00063.parquet",
+        "size": 393656690,
+        "sha256": "0140d5d3037596e57f6272942901bdc5b602b8bf85942bca483b92a35c3529f0"
+      },
+      "train-00027-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00027-of-00063.parquet",
+        "size": 393570397,
+        "sha256": "7d4e09e4f24138dfe596296decb416802f7ad6dd136b302838e67bca52e8c414"
+      },
+      "train-00028-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00028-of-00063.parquet",
+        "size": 393610366,
+        "sha256": "7c02759b75954cfb04aa3de9e08d87c4abe57f45f330f79507ffb87e41a78b35"
+      },
+      "train-00029-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00029-of-00063.parquet",
+        "size": 393584806,
+        "sha256": "160fe1a1985e2ad4fedee6e9cf7e6ee97e59e71c3952b26329d556e75c79cd1a"
+      },
+      "train-00030-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00030-of-00063.parquet",
+        "size": 393614196,
+        "sha256": "3c013357937d56fdd0d12891b284d8c769da5350517f9835e0ab4f62ad639e1c"
+      },
+      "train-00031-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00031-of-00063.parquet",
+        "size": 393612899,
+        "sha256": "dcc378b6e794e3c6b483751b7e440a5441ea5c32f59fbcedb8f5a215bc0fb0ed"
+      },
+      "train-00032-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00032-of-00063.parquet",
+        "size": 393578820,
+        "sha256": "7df112e932900b7bd3e80756f4690c1e7d068f08e63ffb7c0c369d9c3e2462f7"
+      },
+      "train-00033-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00033-of-00063.parquet",
+        "size": 393591885,
+        "sha256": "7d22e60ec436dca3f738aec0a2dd7aab8fa8df8dfad5cc6741ec8276d18cbf9a"
+      },
+      "train-00034-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00034-of-00063.parquet",
+        "size": 393597399,
+        "sha256": "af903449f84c2c3a2299e326695e914813f1c3545d66031b8215a172b6be5276"
+      },
+      "train-00035-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00035-of-00063.parquet",
+        "size": 393591443,
+        "sha256": "fa36547c6915cb10a183c063d28545f92760eaa5926f86a0eccaef79fbceb2b9"
+      },
+      "train-00036-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00036-of-00063.parquet",
+        "size": 393595831,
+        "sha256": "bb35c0c3c7b0341d65c4f5a8ea72cad6554d66eb89fb1ae0050ae45157ce3e3e"
+      },
+      "train-00037-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00037-of-00063.parquet",
+        "size": 393588852,
+        "sha256": "e507f66a4e62acce65fb7051b3318ea85ad20f77f119d28a3a91410d1849b9e1"
+      },
+      "train-00038-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00038-of-00063.parquet",
+        "size": 393619449,
+        "sha256": "1befb19ffe220a24d3350bd98f5966220b7fcbbf86904389c0c068555b3af74b"
+      },
+      "train-00039-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00039-of-00063.parquet",
+        "size": 393616543,
+        "sha256": "554ec260f7989afc3d72077c031f84f7f7a23875e39fc75b0203af56eb2bf868"
+      },
+      "train-00040-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00040-of-00063.parquet",
+        "size": 393611465,
+        "sha256": "c00d01924a2323cc67e84ab1111214dd446cdca2c8456cf8eb53cad136c23188"
+      },
+      "train-00041-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00041-of-00063.parquet",
+        "size": 393647194,
+        "sha256": "f0b42b3a678c97d2c67a46fe8e6276b9c9c2727e2a4b74a9a073d44311c34d0d"
+      },
+      "train-00042-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00042-of-00063.parquet",
+        "size": 393576891,
+        "sha256": "7bd4ab3484851cc20e3dae3ce5cc50864062ce8e0bb25052b7df9a6e3329db97"
+      },
+      "train-00043-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00043-of-00063.parquet",
+        "size": 393586479,
+        "sha256": "a28629bea3ff41a7720439c6694bb2047286c2c1810d542e7d2be64d4a8be3ec"
+      },
+      "train-00044-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00044-of-00063.parquet",
+        "size": 393613894,
+        "sha256": "20d76e27dae5f1728bd946351d59ad3fb96edb3ea518c518b910fee9878db0e3"
+      },
+      "train-00045-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00045-of-00063.parquet",
+        "size": 393619341,
+        "sha256": "fbb8247cbc32a570b1a0ada1a5af99ed8ea1670f543411d4b49c5c886a05616c"
+      },
+      "train-00046-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00046-of-00063.parquet",
+        "size": 393597904,
+        "sha256": "37be5c69bcd0f58843f98eee1da97844760af2dd418b9aac54d0bc4a3fb0648a"
+      },
+      "train-00047-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00047-of-00063.parquet",
+        "size": 393604157,
+        "sha256": "b6c5c51a27573f6b1f77b26bdb407c9ecb0a3057896d982df74143e061d4638b"
+      },
+      "train-00048-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00048-of-00063.parquet",
+        "size": 393613621,
+        "sha256": "3776a496cb704d617c8eb65a3e04e150914d818bf9d751327fc2f9579fbdddc0"
+      },
+      "train-00049-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00049-of-00063.parquet",
+        "size": 393568106,
+        "sha256": "2503a17f1f2368b8d777a29215338a641f7880c37a1b641e493f91913f922479"
+      },
+      "train-00050-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00050-of-00063.parquet",
+        "size": 393599018,
+        "sha256": "2bbbd366fa012f5793b0cf4fcb279ce8e457e5c1f5541800c2cf31cf804e277a"
+      },
+      "train-00051-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00051-of-00063.parquet",
+        "size": 393575334,
+        "sha256": "a842aaa1715e6ff9664987a70a3165b735ef35754dbb2f92f5b6804af53df2d9"
+      },
+      "train-00052-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00052-of-00063.parquet",
+        "size": 393589800,
+        "sha256": "3cd5457010850359ffc528d5c6cf74d3c3e6317265e97059e39cea95e872eae2"
+      },
+      "train-00053-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00053-of-00063.parquet",
+        "size": 393601013,
+        "sha256": "3204b843e092ad587a708cacb26c18300a9d3181cefee7233b87f4596f577184"
+      },
+      "train-00054-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00054-of-00063.parquet",
+        "size": 393574940,
+        "sha256": "0064b2a461f2952400d66dc42d8fcd23972a3ce9a3395a3e0e99441271cd194e"
+      },
+      "train-00055-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00055-of-00063.parquet",
+        "size": 393596895,
+        "sha256": "e30801725ab6c3795c1d1d4bc93a6c222dd8ac88a054eab093237e109232d6cd"
+      },
+      "train-00056-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00056-of-00063.parquet",
+        "size": 393622518,
+        "sha256": "7c5c3348adf09546098c9f30c00c7f24f95ecf0370dfe9fd5b2858b847c9803a"
+      },
+      "train-00057-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00057-of-00063.parquet",
+        "size": 393632348,
+        "sha256": "536abca985acb1db5b07debbeb2fdb3c997531a3cbf4e02e3ee8e3b28a2ba7e5"
+      },
+      "train-00058-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00058-of-00063.parquet",
+        "size": 393593962,
+        "sha256": "663bb042da9b1c14144ba441d698bbde09b4b632866dac0809ec94ba3c81e200"
+      },
+      "train-00059-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00059-of-00063.parquet",
+        "size": 393621791,
+        "sha256": "e91b8c738716f9cf4917d95188a0dc31f711479d9c8b3529b33bcf59e2897f02"
+      },
+      "train-00060-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00060-of-00063.parquet",
+        "size": 393607295,
+        "sha256": "d296b4904d70c9d5fed373860c8f1fdc08f4cac83fc6de1cff1d1f58d9f35280"
+      },
+      "train-00061-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00061-of-00063.parquet",
+        "size": 393604240,
+        "sha256": "8b5eb66c57d3947c600c287eb306564ed2a4d75b6a16f29c2d385d6b594299b3"
+      },
+      "train-00062-of-00063.parquet": {
+        "url": "https://huggingface.co/datasets/Qdrant/dbpedia-entities-openai3-text-embedding-3-large-3072-1M/resolve/b2f301648eda4c5dbe659235589c86ffec702581/data/train-00062-of-00063.parquet",
+        "size": 393582587,
+        "sha256": "50916dc7a00746468b5ad03de636a090e469c25687f302b5c5f7506ae000c096"
+      }
+    },
+    "source_revision": "b2f301648eda4c5dbe659235589c86ffec702581"
+  },
+  "qwen4096": {
+    "geometry": {
+      "count": 1000000,
+      "dimension": 4096,
+      "lists": 2048
+    },
+    "input_sha256": {
+      "test-query.fbin": {
+        "size": 16384008,
+        "sha256": "66b2c1ad5c5405ba14e9c8562b998e6d39a445b4f9bd9984ea51c363434ddfca"
+      },
+      "test-truth.ibin": {
+        "size": 400008,
+        "sha256": "47da39a5c0ce685e33b9f937016d982ac0d769b24d7a84e7cf59d47907d4a018"
+      },
+      "rotation.bin": {
+        "size": 18494,
+        "sha256": "8b7beba3fce0bf8beda75d5446b41a1df0fae7b8fd1a9a494fd10289b551bf29"
+      },
+      "primary.ibin": {
+        "size": 4000008,
+        "sha256": "9aa6f1c78485d4bce76e1a15ce93e3679c671c9628cf7df3299e58baf430a35e"
+      },
+      "centroids.fbin": {
+        "size": 33554440,
+        "sha256": "a02c7b7a9f3246fd426d0f2dcecfd7bb321d338d69318cf67ff38a8cbbc1e98f"
+      }
+    },
+    "edge_digest": "fb894fc3fcd8e378ec2ed8a70890f9c16917bb34cf37b2bbf76b295c38562615",
+    "postings": 3191995,
+    "side_capacity_bytes": 198080600,
+    "holdout_seed": 202611241158,
+    "source_objects": {
+      "train.parquet": {
+        "url": "https://huggingface.co/datasets/VDBBench/multimodal-embedding-1M/resolve/main/train.parquet",
+        "size": 7693707588,
+        "sha256": "4bf01b3d48163a2c1a522d08f2b6169d5e297ae4d09aee7eba0631ef64792ecd"
+      },
+      "test.parquet": {
+        "url": "https://huggingface.co/datasets/VDBBench/multimodal-embedding-1M/resolve/main/test.parquet",
+        "size": 77049586,
+        "sha256": "cfb04535e6e587c6575c26842c2518e43246b1cc130e4b7167451a71a488f55b"
+      },
+      "neighbors.parquet": {
+        "url": "https://huggingface.co/datasets/VDBBench/multimodal-embedding-1M/resolve/main/neighbors.parquet",
+        "size": 5246168,
+        "sha256": "cc8954f8128a07871cc7e711844b1290c23995393407b63d29381d224129efb9"
+      }
+    },
+    "official_selection_ids_sha256": "197198fd51e8e338c99c6a8c324a431c1b82b6a0fbbfc0dbf2a0aa7077971a8d"
+  }
+}

@@ -1,0 +1,198 @@
+--- a/src/index/ivf.cpp
++++ b/src/index/ivf.cpp
+@@ -1,3 +1,5 @@
++#include "warm_ntu.hpp"
++#include <chrono>
+ #include "rabitqlib/index/ivf/ivf.hpp"
+ 
+ #include <omp.h>
+@@ -1361,7 +1363,10 @@
+         use_hacc
+     );
+ 
+-    float dist_k = result_pool.top_dist();
++    const auto* context=hullscout::context;
++    size_t exact = 0, duplicates = 0;
++    float dist_k = context && !result_pool.is_full()
++                       ? std::numeric_limits<float>::infinity() : result_pool.top_dist();
+ 
+     // Without reranking data, return the one-bit estimates directly.
+     if (!has_rerank_data()) {
+@@ -1375,6 +1380,14 @@
+         float lower_bound = lower_bounds[i];
+         if (lower_bound < dist_k) {
+             PID id = ids[i];
++            if (context) {
++                if (context->measured && context->measured->contains(id)) {
++                    ++duplicates;
++                    rerank_data += rerank_vector_bytes();
++                    continue;
++                }
++                ++exact;
++            }
+             float refined_distance;
+             if (raw_reranking_) {
+                 const auto* vector = reinterpret_cast<const float*>(rerank_data);
+@@ -1387,10 +1400,151 @@
+                 );
+             }
+             result_pool.insert(id, refined_distance);
+-            dist_k = result_pool.top_dist();
++            dist_k = context && !result_pool.is_full()
++                         ? std::numeric_limits<float>::infinity() : result_pool.top_dist();
+         }
+         rerank_data += rerank_vector_bytes();
+     }
++    if (context) {
++        context->stat->duplicates += duplicates;
++        context->stat->exact += exact;
++    }
+ }
+ 
+ }  // namespace rabitqlib::ivf
++
++
++namespace rabitqlib::ivf {
++
++struct WarmAccess {
++    static void install_rotation(IVF& index, std::unique_ptr<Rotator<float>> rotation) {
++        index.rotator_ = std::move(rotation);
++    }
++    static void rotate(const IVF& i, const float* x, float* dst) { i.rotator_->rotate(x, dst); }
++    static const float* center(const IVF& i, size_t id) { return i.initializer_->centroid(id); }
++    static std::vector<int> owners(const IVF& i) {
++        std::vector<int> output(i.max_elements_, -1);
++        for (size_t list = 0; list < i.clusters_.size(); ++list) {
++            const auto& cluster = i.clusters_[list];
++            for (size_t row = 0; row < cluster.num(); ++row) {
++                const auto id = cluster.ids()[row];
++                if (id >= output.size() || output[id] >= 0)
++                    throw std::runtime_error("invalid primary ID");
++                output[id] = static_cast<int>(list);
++            }
++        }
++        if (std::find(output.begin(), output.end(), -1) != output.end())
++            throw std::runtime_error("primary membership misses IDs");
++        return output;
++    }
++    static std::vector<const float*> lookup(const IVF& i) {
++        std::vector<const float*> out(i.max_elements_, nullptr);
++        for (const auto& c : i.clusters_) {
++            const auto* values = reinterpret_cast<const float*>(c.ex_data());
++            for (size_t j = 0; j < c.num(); ++j) {
++                const auto id = c.ids()[j];
++                if (id >= out.size() || out[id])
++                    throw std::runtime_error("invalid primary vector ID");
++                out[id] = values + j * i.dim_;
++            }
++        }
++        if (std::find(out.begin(), out.end(), nullptr) != out.end()) {
++            throw std::runtime_error("missing primary vector ID");
++        }
++        return out;
++    }
++
++    static hullscout::Stats run(const IVF& i, const float* q, const int64_t* lists, int p,
++                                const hullscout::Hit* seed, int n,
++                                const hullscout::Measured* measured, hullscout::Hit* out,
++                                const float* ready) {
++        hullscout::Stats stats;
++        const auto start = tick();
++        i.validate_search(q, hullscout::k, p, &out[0].id);
++        check_coordinates(q, i.dim_, i.dim_, "HullScout query");
++        SplitBatchQuery<float> wrapper(ready, i.padded_dim_, 0, METRIC_L2, false);
++        buffer::SearchBuffer<float> pool(hullscout::k);
++        for (int j = 0; j < n; ++j)
++            pool.insert(seed[j].id, seed[j].score);
++        const hullscout::Context context{measured, &stats};
++        struct RestoreContext {
++            const hullscout::Context* previous;
++            ~RestoreContext() { hullscout::context = previous; }
++        } restore{hullscout::context};
++        hullscout::context = &context;
++        const auto after_setup = tick();
++        stats.setup = after_setup - start;
++        for (int j = 0; j < p; ++j) {
++            const auto id = lists[j];
++            const auto& cluster = i.clusters_[id];
++            const float distance =
++                std::sqrt(euclidean_sqr(ready, i.initializer_->centroid(id), i.padded_dim_));
++            wrapper.set_g_add(distance);
++            stats.slots += ((cluster.num() + fastscan::kBatchSize - 1) / fastscan::kBatchSize) *
++                           fastscan::kBatchSize;
++            i.search_cluster(cluster, wrapper, pool, false, q);
++        }
++        stats.scan = tick() - after_setup;
++        stats.found = pool.size();
++        for (int j = 0; j < stats.found; ++j)
++            out[j] = {pool.data()[j].id, pool.data()[j].distance};
++        return stats;
++    }
++
++  private:
++    static std::int64_t tick() {
++        return std::chrono::duration_cast<std::chrono::nanoseconds>(
++                   std::chrono::steady_clock::now().time_since_epoch())
++            .count();
++    }
++};
++
++} // namespace rabitqlib::ivf
++
++namespace hullscout {
++
++thread_local const Context* context = nullptr;
++
++struct Native {
++    rabitqlib::ivf::IVF index;
++    std::vector<const float*> raw;
++};
++
++std::shared_ptr<Native> load(const char* path, bool prepare_lookup, std::size_t dim,
++                             std::size_t count, std::size_t clusters) {
++    auto ptr = std::make_shared<Native>();
++    ptr->index.load(path);
++    if (ptr->index.nbits() != 32 || ptr->index.metric_type() != rabitqlib::METRIC_L2 ||
++        ptr->index.dimension() != dim || ptr->index.max_elements() != count ||
++        ptr->index.num_clusters() != clusters)
++        throw std::runtime_error("incompatible primary index");
++    if (prepare_lookup)
++        ptr->raw = rabitqlib::ivf::WarmAccess::lookup(ptr->index);
++    return ptr;
++}
++
++std::vector<int> primary_owners(const Native& i) {
++    return rabitqlib::ivf::WarmAccess::owners(i.index);
++}
++
++float score(const Native& index, const float* q, Id id) {
++    return rabitqlib::euclidean_sqr(q, index.raw[id], index.index.dimension());
++}
++
++void install_rotation(rabitqlib::ivf::IVF& index,
++                      std::unique_ptr<rabitqlib::Rotator<float>> rotation) {
++    rabitqlib::ivf::WarmAccess::install_rotation(index, std::move(rotation));
++}
++
++void rotate_query(const Native& i, const float* x, float* out) {
++    rabitqlib::ivf::WarmAccess::rotate(i.index, x, out);
++}
++const float* rotated_centroid(const Native& i, Id id) {
++    return rabitqlib::ivf::WarmAccess::center(i.index, id);
++}
++Stats scan_prepared(const Native& index, const float* q, const float* rotated, const int64_t* lists,
++                    int p, const Hit* initial, int count, const Measured* measured, Hit* top) {
++    return rabitqlib::ivf::WarmAccess::run(index.index, q, lists, p, initial, count, measured, top,
++                                           rotated);
++}
++} // namespace hullscout
+--- a/include/rabitqlib/index/ivf/ivf.hpp
++++ b/include/rabitqlib/index/ivf/ivf.hpp
+@@ -32,6 +32,7 @@
+ class Initializer;
+ 
+ class IVF {
++    friend struct WarmAccess;
+    private:
+     friend struct IvfTestAccess;
+ 

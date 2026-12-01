@@ -1,0 +1,343 @@
+{
+  "dataset": "openai",
+  "vector_count": 5000000,
+  "dimension": 1536,
+  "lists": 4096,
+  "side_byte_cap": 1065932596,
+  "metric": "unit_vectors_squared_l2",
+  "result_count": 10,
+  "queries": 1000,
+  "points": {
+    "m4-r50-p2-b64": {
+      "main_probes": 2,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 68,
+      "expected_hits": 8904
+    },
+    "m4-r50-p3-b64": {
+      "main_probes": 3,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 68,
+      "expected_hits": 9073
+    },
+    "m4-r50-p4-b64": {
+      "main_probes": 4,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 68,
+      "expected_hits": 9183
+    },
+    "m4-r50-p5-b64": {
+      "main_probes": 5,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 69,
+      "expected_hits": 9260
+    },
+    "m4-r50-p6-b64": {
+      "main_probes": 6,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 70,
+      "expected_hits": 9337
+    },
+    "m4-r50-p7-b64": {
+      "main_probes": 7,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 71,
+      "expected_hits": 9387
+    },
+    "m4-r50-p8-b64": {
+      "main_probes": 8,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 72,
+      "expected_hits": 9437
+    },
+    "m4-r50-p9-b64": {
+      "main_probes": 9,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 73,
+      "expected_hits": 9480
+    },
+    "m4-r50-p10-b64": {
+      "main_probes": 10,
+      "side_probes": 4,
+      "side_refine": 50,
+      "rc_base": 64,
+      "actual_rc": 74,
+      "expected_hits": 9502
+    },
+    "m12-r100-p3-b64": {
+      "main_probes": 3,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 76,
+      "expected_hits": 9579
+    },
+    "m12-r100-p4-b64": {
+      "main_probes": 4,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 76,
+      "expected_hits": 9621
+    },
+    "m12-r100-p6-b64": {
+      "main_probes": 6,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 76,
+      "expected_hits": 9688
+    },
+    "m12-r100-p7-b64": {
+      "main_probes": 7,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 76,
+      "expected_hits": 9711
+    },
+    "m12-r100-p12-b64": {
+      "main_probes": 12,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 76,
+      "expected_hits": 9789
+    },
+    "m12-r100-p13-b64": {
+      "main_probes": 13,
+      "side_probes": 12,
+      "side_refine": 100,
+      "rc_base": 64,
+      "actual_rc": 77,
+      "expected_hits": 9801
+    }
+  },
+  "targets": {
+    "0.90": {
+      "lower": "m4-r50-p2-b64",
+      "upper": "m4-r50-p3-b64",
+      "weight_upper": 0.5680473372781087
+    },
+    "0.91": {
+      "lower": "m4-r50-p3-b64",
+      "upper": "m4-r50-p4-b64",
+      "weight_upper": 0.24545454545454848
+    },
+    "0.92": {
+      "lower": "m4-r50-p4-b64",
+      "upper": "m4-r50-p5-b64",
+      "weight_upper": 0.22077922077922732
+    },
+    "0.93": {
+      "lower": "m4-r50-p5-b64",
+      "upper": "m4-r50-p6-b64",
+      "weight_upper": 0.5194805194805316
+    },
+    "0.94": {
+      "lower": "m4-r50-p7-b64",
+      "upper": "m4-r50-p8-b64",
+      "weight_upper": 0.2599999999999769
+    },
+    "0.95": {
+      "lower": "m4-r50-p9-b64",
+      "upper": "m4-r50-p10-b64",
+      "weight_upper": 0.9090909090908678
+    },
+    "0.96": {
+      "lower": "m12-r100-p3-b64",
+      "upper": "m12-r100-p4-b64",
+      "weight_upper": 0.4999999999999736
+    },
+    "0.97": {
+      "lower": "m12-r100-p6-b64",
+      "upper": "m12-r100-p7-b64",
+      "weight_upper": 0.5217391304347322
+    },
+    "0.98": {
+      "lower": "m12-r100-p12-b64",
+      "upper": "m12-r100-p13-b64",
+      "weight_upper": 0.9166666666666744
+    }
+  },
+  "top_k": {
+    "1": {
+      "points": {
+        "m6-r32-p3-b64": {
+          "main_probes": 3,
+          "side_probes": 6,
+          "side_refine": 32,
+          "rc_base": 64,
+          "actual_rc": 70
+        },
+        "m8-r32-p9-b64": {
+          "main_probes": 9,
+          "side_probes": 8,
+          "side_refine": 32,
+          "rc_base": 64,
+          "actual_rc": 73
+        }
+      },
+      "targets": {
+        "0.95": {
+          "lower": "m6-r32-p3-b64",
+          "upper": "m6-r32-p3-b64",
+          "weight_upper": 0
+        },
+        "0.98": {
+          "lower": "m8-r32-p9-b64",
+          "upper": "m8-r32-p9-b64",
+          "weight_upper": 0
+        }
+      }
+    },
+    "10": {
+      "points": {
+        "m4-r50-p9-b64": {
+          "main_probes": 9,
+          "side_probes": 4,
+          "side_refine": 50,
+          "rc_base": 64,
+          "actual_rc": 73
+        },
+        "m4-r50-p10-b64": {
+          "main_probes": 10,
+          "side_probes": 4,
+          "side_refine": 50,
+          "rc_base": 64,
+          "actual_rc": 74
+        },
+        "m12-r100-p12-b64": {
+          "main_probes": 12,
+          "side_probes": 12,
+          "side_refine": 100,
+          "rc_base": 64,
+          "actual_rc": 76
+        },
+        "m12-r100-p13-b64": {
+          "main_probes": 13,
+          "side_probes": 12,
+          "side_refine": 100,
+          "rc_base": 64,
+          "actual_rc": 77
+        }
+      },
+      "targets": {
+        "0.95": {
+          "lower": "m4-r50-p9-b64",
+          "upper": "m4-r50-p10-b64",
+          "weight_upper": 0.9090909090908724
+        },
+        "0.98": {
+          "lower": "m12-r100-p12-b64",
+          "upper": "m12-r100-p13-b64",
+          "weight_upper": 0.9166666666666744
+        }
+      }
+    },
+    "50": {
+      "points": {
+        "m8-r160-p8-b64": {
+          "main_probes": 8,
+          "side_probes": 8,
+          "side_refine": 160,
+          "rc_base": 64,
+          "actual_rc": 72
+        },
+        "m8-r160-p9-b64": {
+          "main_probes": 9,
+          "side_probes": 8,
+          "side_refine": 160,
+          "rc_base": 64,
+          "actual_rc": 73
+        },
+        "m16-r200-p22-b64": {
+          "main_probes": 22,
+          "side_probes": 16,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 86
+        },
+        "m16-r200-p24-b64": {
+          "main_probes": 24,
+          "side_probes": 16,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 88
+        }
+      },
+      "targets": {
+        "0.95": {
+          "lower": "m8-r160-p8-b64",
+          "upper": "m8-r160-p9-b64",
+          "weight_upper": 0.32653061224487867
+        },
+        "0.98": {
+          "lower": "m16-r200-p22-b64",
+          "upper": "m16-r200-p24-b64",
+          "weight_upper": 0.28070175438594613
+        }
+      }
+    },
+    "100": {
+      "points": {
+        "m8-r200-p14-b64": {
+          "main_probes": 14,
+          "side_probes": 8,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 78
+        },
+        "m8-r200-p15-b64": {
+          "main_probes": 15,
+          "side_probes": 8,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 79
+        },
+        "m16-r200-p48-b64": {
+          "main_probes": 48,
+          "side_probes": 16,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 112
+        },
+        "m16-r200-p55-b64": {
+          "main_probes": 55,
+          "side_probes": 16,
+          "side_refine": 200,
+          "rc_base": 64,
+          "actual_rc": 119
+        }
+      },
+      "targets": {
+        "0.95": {
+          "lower": "m8-r200-p14-b64",
+          "upper": "m8-r200-p15-b64",
+          "weight_upper": 0.3393665158370768
+        },
+        "0.98": {
+          "lower": "m16-r200-p48-b64",
+          "upper": "m16-r200-p55-b64",
+          "weight_upper": 0.18681318681318615
+        }
+      }
+    }
+  }
+}
